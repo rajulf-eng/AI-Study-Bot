@@ -1,10 +1,11 @@
+import os
 import google.generativeai as genai
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 
 # ======= Yahan apna Token aur API Key dalo =======
-BOT_TOKEN = "YOUR_BOT_TOKEN"
-GEMINI_API_KEY = "YOUR_API_KEY"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel("gemini-2.5-flash")
